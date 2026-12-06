@@ -1,0 +1,114 @@
+{
+  "ingredientCategories": [
+    { "id": "fresh", "name": "ของสด" },
+    { "id": "veg", "name": "ผัก" },
+    { "id": "sauce", "name": "ซอส" },
+    { "id": "dry", "name": "ของแห้งและอื่น ๆ" }
+  ],
+
+  "ingredients": [
+    { "id": "ing-001", "name": "หมูสับ", "categoryId": "fresh", "unit": "ขีด", "costPerUnit": 16.0 },
+    { "id": "ing-002", "name": "อกไก่บด", "categoryId": "fresh", "unit": "ขีด", "costPerUnit": 18.5 },
+    { "id": "ing-003", "name": "ไข่ไก่", "categoryId": "fresh", "unit": "ฟอง", "costPerUnit": 5.0 },
+    { "id": "ing-004", "name": "เนื้อวัว", "categoryId": "fresh", "unit": "ขีด", "costPerUnit": 35.0 },
+    { "id": "ing-005", "name": "กุ้งสด", "categoryId": "fresh", "unit": "ขีด", "costPerUnit": 42.0 },
+    { "id": "ing-006", "name": "เนื้อไก่", "categoryId": "fresh", "unit": "ขีด", "costPerUnit": 22.0 },
+
+    { "id": "ing-101", "name": "ใบกะเพรา", "categoryId": "veg", "unit": "กำ", "costPerUnit": 8.0 },
+    { "id": "ing-102", "name": "กะหล่ำปลี", "categoryId": "veg", "unit": "หัว", "costPerUnit": 10.0 },
+    { "id": "ing-103", "name": "ผักกาดขาว", "categoryId": "veg", "unit": "กำ", "costPerUnit": 9.0 },
+    { "id": "ing-104", "name": "พริกขี้หนู", "categoryId": "veg", "unit": "เม็ด", "costPerUnit": 0.7 },
+    { "id": "ing-105", "name": "มะเขือเปราะ", "categoryId": "veg", "unit": "ขีด", "costPerUnit": 5.5 },
+    { "id": "ing-106", "name": "ต้นหอม", "categoryId": "veg", "unit": "กำ", "costPerUnit": 4.0 },
+    { "id": "ing-107", "name": "เห็ดฟาง", "categoryId": "veg", "unit": "ขีด", "costPerUnit": 14.0 },
+    { "id": "ing-108", "name": "ขิง", "categoryId": "veg", "unit": "แง่ง", "costPerUnit": 4.0 },
+    { "id": "ing-109", "name": "กระเทียม", "categoryId": "veg", "unit": "หัว", "costPerUnit": 7.0 },
+    { "id": "ing-110", "name": "ข่า", "categoryId": "veg", "unit": "แง่ง", "costPerUnit": 3.5 },
+    { "id": "ing-111", "name": "ตะไคร้", "categoryId": "veg", "unit": "ต้น", "costPerUnit": 2.75 },
+
+    { "id": "ing-201", "name": "น้ำมันพืช", "categoryId": "sauce", "unit": "ช้อนโต๊ะ", "costPerUnit": 3.0 },
+    { "id": "ing-202", "name": "ซอสแม็กกี้", "categoryId": "sauce", "unit": "ช้อนชา", "costPerUnit": 2.5 },
+    { "id": "ing-203", "name": "ซอสหอยนางรม", "categoryId": "sauce", "unit": "ช้อนโต๊ะ", "costPerUnit": 3.5 },
+    { "id": "ing-204", "name": "น้ำปลา", "categoryId": "sauce", "unit": "ช้อนโต๊ะ", "costPerUnit": 2.0 },
+    { "id": "ing-205", "name": "ซีอิ๊วขาว", "categoryId": "sauce", "unit": "ช้อนโต๊ะ", "costPerUnit": 2.2 },
+    { "id": "ing-206", "name": "น้ำพริกเผา", "categoryId": "sauce", "unit": "ช้อนโต๊ะ", "costPerUnit": 5.75 },
+    { "id": "ing-207", "name": "พริกแกงเขียวหวาน", "categoryId": "sauce", "unit": "ถุง", "costPerUnit": 12.0 },
+    { "id": "ing-208", "name": "กะทิ", "categoryId": "sauce", "unit": "กล่อง", "costPerUnit": 18.0 },
+
+    { "id": "ing-301", "name": "ข้าวสวย", "categoryId": "dry", "unit": "ทัพพี", "costPerUnit": 6.0 },
+    { "id": "ing-302", "name": "ข้าวหอมมะลิ", "categoryId": "dry", "unit": "ทัพพี", "costPerUnit": 7.2 },
+    { "id": "ing-303", "name": "เส้นจันท์", "categoryId": "dry", "unit": "ห่อ", "costPerUnit": 12.0 },
+    { "id": "ing-304", "name": "ถั่วลิสง", "categoryId": "dry", "unit": "ช้อนโต๊ะ", "costPerUnit": 6.0 },
+    { "id": "ing-305", "name": "เต้าหู้", "categoryId": "dry", "unit": "ก้อน", "costPerUnit": 9.0 }
+  ],
+
+  "foods": [
+    {
+      "id": "food-001",
+      "name": "ข้าวผัดกะเพราไก่",
+      "description": "ข้าวผัดกะเพราไก่สับ รสจัด เสิร์ฟพร้อมไข่ดาว",
+      "ingredients": [
+        { "ingredientId": "ing-301", "quantity": 2, "note": "" },
+        { "ingredientId": "ing-002", "quantity": 1.5, "note": "บดหยาบ ไม่เอาส่วนติดมัน" },
+        { "ingredientId": "ing-101", "quantity": 1, "note": "" },
+        { "ingredientId": "ing-104", "quantity": 5, "note": "" }
+      ],
+      "createdAt": "2026-10-02T03:11:00.000Z",
+      "updatedAt": "2026-11-14T09:20:00.000Z"
+    },
+    {
+      "id": "food-002",
+      "name": "แกงเขียวหวานไก่",
+      "description": "แกงกะทิรสกลมกล่อม เผ็ดปานกลาง",
+      "ingredients": [
+        { "ingredientId": "ing-006", "quantity": 1.5, "note": "" },
+        { "ingredientId": "ing-208", "quantity": 1, "note": "" },
+        { "ingredientId": "ing-207", "quantity": 1, "note": "" },
+        { "ingredientId": "ing-105", "quantity": 1, "note": "ผ่าสี่" }
+      ],
+      "createdAt": "2026-10-04T06:40:00.000Z",
+      "updatedAt": "2026-10-28T02:05:00.000Z"
+    },
+    {
+      "id": "food-003",
+      "name": "ต้มยำกุ้งน้ำข้น",
+      "description": "ต้มยำน้ำข้น เปรี้ยวนำ เผ็ดตาม กุ้งตัวใหญ่",
+      "ingredients": [
+        { "ingredientId": "ing-005", "quantity": 2, "note": "ผ่าหลัง ไว้หัว" },
+        { "ingredientId": "ing-107", "quantity": 1, "note": "" },
+        { "ingredientId": "ing-110", "quantity": 1, "note": "" },
+        { "ingredientId": "ing-111", "quantity": 2, "note": "ทุบ หั่นท่อน" },
+        { "ingredientId": "ing-206", "quantity": 1, "note": "" }
+      ],
+      "createdAt": "2026-10-09T08:15:00.000Z",
+      "updatedAt": "2026-11-01T10:30:00.000Z"
+    },
+    {
+      "id": "food-004",
+      "name": "ผัดไทยกุ้งสด",
+      "description": "ผัดไทยเส้นจันท์ รสหวานนำ โรยถั่วลิสงคั่ว",
+      "ingredients": [
+        { "ingredientId": "ing-303", "quantity": 1, "note": "แช่น้ำก่อน 20 นาที" },
+        { "ingredientId": "ing-005", "quantity": 1.5, "note": "" },
+        { "ingredientId": "ing-003", "quantity": 1, "note": "" },
+        { "ingredientId": "ing-304", "quantity": 1, "note": "" },
+        { "ingredientId": "ing-305", "quantity": 1, "note": "หั่นเต๋า" }
+      ],
+      "createdAt": "2026-10-15T04:25:00.000Z",
+      "updatedAt": "2026-10-15T04:25:00.000Z"
+    },
+    {
+      "id": "food-005",
+      "name": "ข้าวมันไก่",
+      "description": "ข้าวหุงน้ำมันไก่ เสิร์ฟพร้อมน้ำจิ้มเต้าเจี้ยว",
+      "ingredients": [
+        { "ingredientId": "ing-302", "quantity": 2, "note": "" },
+        { "ingredientId": "ing-006", "quantity": 1.5, "note": "" },
+        { "ingredientId": "ing-108", "quantity": 1, "note": "" },
+        { "ingredientId": "ing-109", "quantity": 1, "note": "" }
+      ],
+      "createdAt": "2026-10-21T07:50:00.000Z",
+      "updatedAt": "2026-11-05T11:12:00.000Z"
+    }
+  ]
+}

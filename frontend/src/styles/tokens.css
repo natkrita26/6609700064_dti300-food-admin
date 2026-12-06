@@ -1,0 +1,60 @@
+/* Design tokens จากดีไซน์ ใช้ชุดนี้ทั้งระบบ อย่าพิมพ์รหัสสีซ้ำกระจายในไฟล์ */
+:root {
+  /* สีหลัก */
+  --color-primary: #0B5A4B;
+  --color-primary-hover: #073D33;
+  --color-on-primary: #FFFFFF;
+
+  /* ตัวอักษร */
+  --color-text: #1B1F1E;
+  --color-text-muted: #4A5552;
+  --color-text-faint: #6B7572;
+
+  /* พื้นผิว */
+  --color-page: #E8EDEA;
+  --color-surface: #FFFFFF;
+  --color-border: #D3DAD7;
+  --shadow-card: 0 1px 3px rgba(27, 31, 30, 0.06);
+
+  /* ตาราง */
+  --color-table-border: #7E8A86;
+  --color-table-head: #D9E4E0;
+  --color-table-head-text: #0B4F43;
+  --color-table-head-list: #EEF2F0;
+  --color-row-sep: #C5CCC9;
+  --color-row-sep-light: #DCE1DF;
+  --color-row-zebra: #F6F9F8;
+  --color-row-selected: #E8F3F0;
+
+  /* ฟอร์ม */
+  --color-input-border: #8A9490;
+  --color-focus-ring: #7FB8AB;
+
+  /* สถานะข้อผิดพลาด */
+  --color-error-border: #B3261E;
+  --color-error-text: #8C1D18;
+  --color-error-bg: #FDECEA;
+
+  /* badge และ chip */
+  --color-chip-bg: #E3F0EC;
+  --color-chip-text: #0B4F43;
+
+  /* ขนาดและระยะ */
+  --control-height: 44px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --header-height: 64px;
+  --page-padding: 32px;
+  --card-padding: 24px;
+  --section-gap: 24px;
+  --field-gap: 6px;
+
+  /* ตัวอักษร */
+  --font-family: 'Noto Sans Thai', system-ui, sans-serif;
+  --font-h1: 28px;
+  --font-h2: 18px;
+  --font-body: 15px;
+  --font-label: 14px;
+  --font-small: 13px;
+}

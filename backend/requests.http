@@ -1,0 +1,75 @@
+### เปิดไฟล์นี้ใน VS Code แล้วติดตั้งส่วนขยาย REST Client จากนั้นกด Send Request เหนือแต่ละคำขอ
+@host = http://localhost:3001
+
+### สารบัญ
+GET {{host}}/api
+
+### 1. รายการอาหาร
+GET {{host}}/api/foods
+
+### 1b. ค้นหา
+GET {{host}}/api/foods?q=กุ้ง
+
+### 1c. แบ่งหน้า
+GET {{host}}/api/foods?page=1&pageSize=2
+
+### 2. รายละเอียดอาหาร
+GET {{host}}/api/foods/food-001
+
+### 2b. ไม่พบ
+GET {{host}}/api/foods/food-999
+
+### 3. เพิ่มอาหาร
+POST {{host}}/api/foods
+Content-Type: application/json
+
+{
+  "name": "ผัดกะเพราหมูสับ",
+  "description": "เผ็ดกลาง ใส่ไข่ดาว",
+  "ingredients": [
+    { "ingredientId": "ing-301", "quantity": 2, "note": "" },
+    { "ingredientId": "ing-001", "quantity": 1.5, "note": "บดหยาบ" },
+    { "ingredientId": "ing-101", "quantity": 1, "note": "" }
+  ]
+}
+
+### 3b. เพิ่มแบบข้อมูลไม่ผ่าน ต้องได้ 422
+POST {{host}}/api/foods
+Content-Type: application/json
+
+{
+  "name": "",
+  "ingredients": [
+    { "ingredientId": "ing-001", "quantity": 0 }
+  ]
+}
+
+### 4. แก้ไขอาหาร
+PUT {{host}}/api/foods/food-001
+Content-Type: application/json
+
+{
+  "name": "ข้าวผัดกะเพราไก่ (เผ็ดพิเศษ)",
+  "description": "รสจัด เสิร์ฟพร้อมไข่ดาว",
+  "ingredients": [
+    { "ingredientId": "ing-301", "quantity": 2, "note": "" },
+    { "ingredientId": "ing-002", "quantity": 1.5, "note": "บดหยาบ ไม่เอาส่วนติดมัน" },
+    { "ingredientId": "ing-101", "quantity": 1, "note": "" },
+    { "ingredientId": "ing-104", "quantity": 8, "note": "เพิ่มพริก" }
+  ]
+}
+
+### 5. ลบอาหาร
+DELETE {{host}}/api/foods/food-005
+
+### 6. วัตถุดิบตามหมวดหมู่
+GET {{host}}/api/ingredients?categories=fresh,veg
+
+### 6b. วัตถุดิบตามหมวดหมู่ + คำค้น
+GET {{host}}/api/ingredients?categories=fresh&q=ไก่
+
+### 7. หมวดหมู่วัตถุดิบ
+GET {{host}}/api/ingredient-categories
+
+### คืนข้อมูลตั้งต้น
+POST {{host}}/api/_reset
