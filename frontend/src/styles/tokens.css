@@ -18,6 +18,7 @@
 
   /* ตาราง */
   --color-table-border: #7E8A86;
+  --radius-table: 8px;
   --color-table-head: #D9E4E0;
   --color-table-head-text: #0B4F43;
   --color-table-head-list: #EEF2F0;
@@ -57,4 +58,11 @@
   --font-body: 15px;
   --font-label: 14px;
   --font-small: 13px;
+
+  --font-weight-h1: 700;
+  --font-weight-h2: 600;
+  --font-weight-body: 400;
+  --font-weight-label: 500;
+  --font-weight-small: 400;
+  
 }
