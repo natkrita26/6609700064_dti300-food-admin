@@ -1,0 +1,82 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 24px;
+
+    border: none;
+    border-radius: var(--radius-control);
+
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-label);
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-style: var(--font-weight-h2);
+    font-size: var(--font-body);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-input-border);
+    font-style: var(--font-weight-label);
+    font-size: var(--font-body);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-background);
+}
+
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: #FFFFFF;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-full-width {
+    width: 100%;
+}

@@ -1,0 +1,42 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-gap);
+  width: 100%;
+  min-width: 0;
+}
+
+.input-label {
+  display: block;
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-label);
+  font-weight: var(--font-weight-label);
+  line-height: 1.5;
+}
+
+.input-required {
+  color: var(--color-error-text);
+}
+
+.field-control {
+  width: 100%;
+  min-width: 0;
+}
+
+.field-control > input,
+.field-control > textarea,
+.field-control > select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.error-message {
+  color: var(--color-error-text);
+}
+
+.field-error .field-control > input,
+.field-error .field-control > textarea,
+.field-error .field-control > select {
+  border-color: var(--color-error-border);
+}
