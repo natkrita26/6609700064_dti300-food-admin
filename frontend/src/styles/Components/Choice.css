@@ -18,6 +18,12 @@
   transition: border-color 0.2s, background-color 0.2s;
 }
 
+.choice-ghost {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+
 .choice input {
   position: absolute;
   opacity: 0;
@@ -38,7 +44,7 @@
   border-radius: 6px;
 }
 
-
+/* Selected */
 .choice.selected .choice-checkbox {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
@@ -63,16 +69,20 @@
 }
 
 
-.choice:hover {
-  border-color: var(--color-primary);
+.choice-ghost.selected {
+  background-color: var(--color-chip-bg);
+  border-color: transparent;
 }
 
+
+.choice:not(.choice-ghost):hover {
+  border-color: var(--color-primary);
+}
 
 .choice input:focus-visible + .choice-checkbox {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
-
 
 .choice-label {
   font-family: var(--font-family);
@@ -80,3 +90,27 @@
   font-weight: var(--font-weight-body);
   color: inherit;
 }
+
+.choice.indeterminate {
+  background-color: var(--color-chip-bg);
+  border-color: var(--color-primary);
+  color: var(--color-chip-text);
+}
+
+.choice.indeterminate .choice-checkbox {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.choice.indeterminate .choice-checkbox::after {
+  content: '';
+  width: 12px;
+  height: 3px;
+  background-color: var(--color-on-primary);
+  border-radius: 2px;
+}
+
+.choice-ghost.indeterminate {
+  border-color: transparent;
+}
+

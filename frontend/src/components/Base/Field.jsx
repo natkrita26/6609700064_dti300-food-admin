@@ -12,7 +12,7 @@ function Field({
       {label && (
         <label className="input-label"htmlFor={id}>
           {label}
-          {required && <span>*</span>}
+          {required && <span> *</span>}
         </label>
       )}
       {children}

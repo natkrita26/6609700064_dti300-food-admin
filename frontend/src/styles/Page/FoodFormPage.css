@@ -1,0 +1,344 @@
+/* =========================
+   Page Layout
+========================= */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+
+  width: 100%;
+  /* max-width: 960px; */
+  min-width: 0;
+  margin: 0 auto;
+  padding: var(--page-padding);
+
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  color: var(--color-text);
+}
+
+/* =========================
+   Page Heading
+========================= */
+.page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-heading .breadcrumb {
+  align-self: flex-start;
+  color: var(--color-primary);
+  font-size: var(--font-small);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.page-heading .breadcrumb:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-h1);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.page-heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-body);
+}
+
+/* =========================
+   Card
+========================= */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  padding: var(--card-padding);
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+
+  box-sizing: border-box;
+}
+
+.card h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-h2);
+  font-weight: 700;
+}
+
+.card > p,
+.card-hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  line-height: 1.5;
+}
+
+/* หัวข้อ + คำอธิบายของการ์ดวัตถุดิบ ชิดกันกว่าระยะปกติ */
+.ingredient-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ingredient-heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  line-height: 1.5;
+}
+
+/* =========================
+   Field (label + control)
+========================= */
+.card .field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-gap);
+  width: 100%;
+}
+
+.card .field label {
+  color: var(--color-text);
+  font-size: var(--font-label);
+  font-weight: 600;
+}
+
+.field-error-text {
+  margin: 0;
+  color: var(--color-error-text);
+  font-size: var(--font-small);
+}
+
+/* =========================
+   Ingredient Table
+========================= */
+.table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+
+  border: 1px solid var(--color-table-border);
+  border-radius: var(--radius-control);
+}
+
+.ingredient-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.ingredient-table thead {
+  background: var(--color-table-head);
+  color: var(--color-table-head-text);
+}
+
+.ingredient-table thead th {
+  border-bottom: 1px solid var(--color-table-border);
+  border-right: 1px solid var(--color-table-border);
+}
+
+.ingredient-table thead th:last-child {
+  border-right: none;
+}
+
+.ingredient-table th {
+  height: 44px;
+  padding: 8px 12px;
+
+  font-size: var(--font-label);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+
+  border-bottom: 1px solid var(--color-table-border);
+}
+
+.ingredient-table th:nth-child(1) { width: 56px; }
+.ingredient-table th:nth-child(2) { width: 32%; text-align: left; }
+.ingredient-table th:nth-child(3) { width: 18%; }
+.ingredient-table th:nth-child(4) { width: 24%; }
+.ingredient-table th:nth-child(5) { width: 18%; }
+.ingredient-table th:nth-child(6) { width: 56px; }
+
+.ingredient-table td {
+  padding: 10px 12px;
+
+  color: var(--color-text);
+  font-size: var(--font-small);
+  text-align: center;
+  vertical-align: middle;
+
+  border-bottom: 1px solid var(--color-row-sep);
+}
+
+.ingredient-table td:nth-child(2) {
+  text-align: left;
+}
+
+.ingredient-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ingredient-table tbody tr:nth-child(even) {
+  background: var(--color-row-zebra);
+}
+
+.ingredient-table tbody tr.row-selected {
+  background: var(--color-row-selected);
+}
+
+.ingredient-table tr.row-detail td {
+  padding: 8px 12px 12px;
+  color: var(--color-text-muted);
+  text-align: left;
+  background: var(--color-table-head-list);
+  border-bottom: 1px solid var(--color-row-sep-light);
+}
+
+.ingredient-table td.empty-state {
+  padding: 40px 24px;
+  background: var(--color-surface);
+}
+
+.empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  text-align: center;
+}
+
+.empty-content > svg,
+.empty-content > span svg {
+  width: 28px;
+  height: 28px;
+  color: var(--color-text-muted);
+}
+
+.empty-content strong {
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: var(--font-weight-h2);
+}
+
+.empty-content p {
+  margin: 0 0 4px;
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+}
+
+.ingredient-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  height: var(--control-height);
+  padding: 0 16px;
+
+  font-family: var(--font-family);
+  font-size: var(--font-label);
+  font-weight: 600;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+/* 
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+} */
+
+.btn-outline {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--color-chip-bg);
+}
+
+/* .btn-ghost {
+  background: var(--color-table-head-list);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-border);
+} */
+
+.btn:disabled,
+.btn-primary:disabled,
+.btn-outline:disabled,
+.btn-ghost:disabled {
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+.btn-primary:disabled {
+  background: var(--color-border);
+}
+
+.btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.error-summary {
+  padding: 12px 16px;
+
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-control);
+  color: var(--color-error-text);
+  font-size: var(--font-label);
+}
+
+.error-summary ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
