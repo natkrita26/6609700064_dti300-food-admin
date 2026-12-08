@@ -1,0 +1,203 @@
+.main-content {
+  padding: var(--page-padding);
+  gap: var(--section-gap);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.section-zone {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--field-gap);
+  row-gap: var(--section-gap);
+  font-family: var(--font-family);
+  padding: var(--padding-control);
+}
+
+.section-zone h1 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  font-size: var(--font-h1);
+  font-weight: var(--font-weight-h1);
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.section-zone p {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-muted);
+}
+
+.section-zone button {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  justify-self: end;
+  align-self: end;
+}
+.Card {
+  padding: var(--card-padding);
+  border: var(--color-border);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-control);
+  padding: var(--padding-control);
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.food-table-wrapper {
+  display: block; /* บังคับเป็น block เพื่อให้คำนวณความกว้างได้แม่นยำ */
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto; /* ให้เกิด scrollbar เฉพาะในกล่องนี้ */
+  -webkit-overflow-scrolling: touch;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-table);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.food-table {
+  width: 100%;
+  min-width: 850px;
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--color-surface);
+  font-family: var(--font-family);
+  font-size: var(--font-body);
+  color: var(--color-text);
+}
+/* ทำให้ตารางเปลี่ยนแบบนุ่ม ไม่กระพริบ */
+.food-table tbody {
+  transition: opacity 0.15s ease;
+}
+
+/* ตอนกำลังโหลดครั้งต่อไป: คงแถวเดิมไว้ แค่จางลง */
+.food-table tbody.is-loading {
+  opacity: 0.5;
+  pointer-events: none; /* กันกดลิงก์/ปุ่มระหว่างโหลด */
+}
+
+
+.food-table th:nth-child(1),
+.food-table td:nth-child(1) {
+  width: 30%;
+}
+
+.food-table th:nth-child(2),
+.food-table td:nth-child(2) {
+  width: auto;
+}
+
+.food-table th:nth-child(3),
+.food-table td:nth-child(3) {
+  width: 180px;
+  text-align: right;
+}
+
+.food-table th:nth-child(4),
+.food-table td:nth-child(4) {
+  width: 150px;
+  text-align: right;
+}
+
+.food-table thead th {
+  padding: 16px 20px;
+
+  background-color: var(--color-table-head-list);
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-h2);
+  text-align: left;
+  white-space: nowrap;
+
+  border-bottom: 1px solid var(--color-row-sep);
+}
+
+.food-table thead th:nth-child(3),
+.food-table thead th:nth-child(4) {
+  text-align: right;
+}
+
+.food-table tbody td {
+  padding: 16px 20px;
+
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-muted);
+
+  border-bottom: 1px solid var(--color-row-sep-light);
+  vertical-align: middle;
+}
+
+.food-table tbody td:first-child {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-label);
+}
+
+.food-table tbody td:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.food-table tbody td:nth-child(3) {
+  color: var(--color-text);
+  font-weight: var(--font-weight-label);
+  white-space: nowrap;
+}
+
+.food-table tbody td:nth-child(4) {
+  white-space: nowrap;
+}
+
+.table-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.food-table a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: var(--font-weight-label);
+}
+
+.food-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.food-table tbody td[colspan] {
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--color-text-faint);
+}
+
+.table-footer {
+  position: sticky;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+.table-footer .form-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
