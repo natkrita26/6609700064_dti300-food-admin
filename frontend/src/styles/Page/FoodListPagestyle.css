@@ -50,7 +50,6 @@
   background-color: var(--color-surface);
   box-shadow: var(--shadow-card);
   border-radius: var(--radius-control);
-  padding: var(--padding-control);
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
