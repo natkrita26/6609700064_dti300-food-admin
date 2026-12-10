@@ -13,10 +13,10 @@
  *  - ปุ่มบันทึกยิง POST หรือ PUT แล้วพาไปหน้ารายละเอียด
  *  - ถ้า API คืน 422 ให้ map err.fields ลงแต่ละช่อง
  */
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useParams} from "react-router-dom";
 import { Trash, Plus, ChevronRight, ChevronDown } from "lucide-react";
-import { createFood } from "../api/client.js";
+import { createFood, getFood, updateFood  } from "../api/client.js";
 
 import Field from "../components/Base/Field";
 import Input from "../components/Base/Input";
@@ -29,6 +29,9 @@ import IngredientPickerModal from "../components/IngredientPickerModal.jsx";
 import "../styles/Page/FoodFormPage.css";
 
 export default function FoodFormPage({ mode }) {
+  const { id } = useParams();
+  const isEdit = mode === "edit";
+
   const [foodName, setFoodName] = useState("");
   const [desc, setDesc] = useState("");
   const [rows, setRows] = useState([]);
@@ -41,6 +44,21 @@ export default function FoodFormPage({ mode }) {
   const [submitError, setSubmitError] = useState("")
   const [saving, setSaving] = useState(false) 
   const navigate = useNavigate()
+
+
+  const [loading, setLoading] = useState(isEdit);
+  const [loadError, setLoadError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const mapIngredientRow = (row) => ({
+  ...row,
+  id: row.id ?? row.ingredientId,
+  quantity: String(row.quantity ?? ""),
+  costPerUnit: row.costPerUnit ?? row.unitCost ?? null,
+  note: row.note ?? "",
+  noteOpen: false,
+  });
+
 
   const list_path = {
     list: "/",
@@ -154,6 +172,36 @@ const totalCost = rows.reduce((sum, row) => sum + (getLineTotal(row) ?? 0), 0);
     });
   };
 
+  useEffect(() => {
+      if (!isEdit) return;
+  
+      let cancelled = false;
+      setLoading(true);
+      setLoadError(false);
+  
+      getFood(id)
+        .then((res) => {
+          if (cancelled) return;
+          const food = res?.data ?? res;
+          setFoodName(food.name ?? "");
+          setDesc(food.description ?? "");
+          setRows((food.ingredients ?? []).map(mapIngredientRow));
+          setSelectedIds([]);
+        })
+        .catch((error) => {
+          if (cancelled) return;
+          console.error("Fetch food error:", error);
+          setLoadError(true);
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
+  
+      return () => {
+        cancelled = true;
+      };
+    }, [isEdit, id, reloadKey]);
+
 
   const Payload = () => ({
     name:foodName.trim(),
@@ -174,27 +222,62 @@ const totalCost = rows.reduce((sum, row) => sum + (getLineTotal(row) ?? 0), 0);
 
     if (problems.length > 0) return;
 
-    if (mode === "edit") return;
+    setSaving(true);
 
-  createFood(Payload())
-  .then((res) => {
-    const created = res?.data?? res;
-    navigate(list_path.detail(created.id));
-  })
-  .catch((error)=> {
-    console.error("Create Food error",error);
-    if(error?.fields) {
-      setApiFields(error.fields);
-      setSubmitError (
-        "ข้อมูลไม่ถูกต้อง"
-      );
-    }else{
-      setSubmitError("บันทึกไม่สำเร็จ กรุณาลองให่อีกครั้ง")
-      }
-  })
-  .finally(() => setSaving(false))
+    const request = isEdit
+    ? updateFood(id,Payload())
+    :createFood(Payload())
+
+  request
+      .then((res) => {
+        const saved = res?.data ?? res;
+        navigate(list_path.detail(isEdit ? id : saved.id));
+      })
+      .catch((error) => {
+        console.error(isEdit ? "Update food error" : "Create food error", error);
+        if (error?.fields) {
+          setApiFields(error.fields);
+          setSubmitError("ข้อมูลไม่ถูกต้อง");
+        } else {
+          setSubmitError("บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
+        }
+      })
+      .finally(() => setSaving(false));
 }
 
+  if (isEdit && (loading || loadError)) {
+    return (
+      <>
+        <Header />
+
+        <main className="main-content form-page">
+          <div className="page-heading">
+            <Link to={list_path.list} className="breadcrumb">
+              ← กลับไปรายการอาหาร
+            </Link>
+
+            <h1>แก้ไขอาหาร</h1>
+          </div>
+
+          {loadError ? (
+            <div className="error-summary" role="alert">
+              โหลดข้อมูลอาหารไม่สำเร็จ{" "}
+              <Button
+                variant="outline"
+                onClick={() => setReloadKey((prev) => prev + 1)}
+              >
+                ลองใหม่
+              </Button>
+            </div>
+          ) : (
+            <section className="card">
+              <p>กำลังโหลด...</p>
+            </section>
+          )}
+        </main>
+      </>
+    );
+  }
 
   return (
     <>
