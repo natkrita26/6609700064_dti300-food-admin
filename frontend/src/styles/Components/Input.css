@@ -71,3 +71,14 @@
 .text-input:disabled::placeholder {
   color: #6B7572;
 }
+
+.text-input::-webkit-inner-spin-button,
+.text-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.text-input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

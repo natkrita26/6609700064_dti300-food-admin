@@ -17,6 +17,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams} from "react-router-dom";
 import { Trash, Plus, ChevronRight, ChevronDown } from "lucide-react";
 import { createFood, getFood, updateFood  } from "../api/client.js";
+import formatMoney from "../utils/formatMoney.js";
 
 import Field from "../components/Base/Field";
 import Input from "../components/Base/Input";
@@ -95,13 +96,13 @@ const getLineTotal = (row) => {
     return quantity * Number(row.costPerUnit);
   };
 
-
+const submitRows = rows.filter((row) => selectedIds.includes(row.id));
 const totalCost = rows.reduce((sum, row) => sum + (getLineTotal(row) ?? 0), 0);
 
   const nameError = foodName.trim() ? "" : "กรุณากรอกชื่ออาหาร";
   const tableError =
-    rows.length === 0 ? "กรุณาเพิ่มวัตถุดิบอย่างน้อย 1 รายการ" : "";
-  const hasQuantityError = rows.some((row) => getQuantityError(row));
+  submitRows.length === 0 ? "กรุณาเพิ่มวัตถุดิบอย่างน้อย 1 รายการ" : "";
+  const hasQuantityError = submitRows.some((row) => getQuantityError(row));
 
   const problems = [
     nameError && "ชื่ออาหาร",
@@ -206,7 +207,7 @@ const totalCost = rows.reduce((sum, row) => sum + (getLineTotal(row) ?? 0), 0);
   const Payload = () => ({
     name:foodName.trim(),
     description: desc.trim(),
-    ingredients: rows.map((r) => ({
+    ingredients: submitRows.map((r) => ({
       ingredientId: r.id,
       quantity: Number(r.quantity),
       note: r.note.trim(),
@@ -449,12 +450,10 @@ const totalCost = rows.reduce((sum, row) => sum + (getLineTotal(row) ?? 0), 0);
                           {quantityMessage && <small>{quantityMessage}</small>}
                         </td>
 
-                        <td>฿ {Number(row.costPerUnit).toFixed(2)}</td>
+                        <td>฿ {formatMoney(row.costPerUnit)}</td>
 
                         <td className={lineTotal === null ? "dash" : ""}>
-                          {lineTotal === null
-                            ? "–"
-                            : `฿ ${lineTotal.toFixed(2)}`}
+                         {lineTotal === null ? "–" : `฿ ${formatMoney(lineTotal)}`}
                         </td>
 
                         <td>
@@ -474,7 +473,7 @@ const totalCost = rows.reduce((sum, row) => sum + (getLineTotal(row) ?? 0), 0);
                 <tfoot>
                   <tr>
                     <td colSpan={4}>ราคารวมต้นทุน</td>
-                    <td>฿ {totalCost.toFixed(2)}</td>
+                    <td>฿ {formatMoney(totalCost)}</td>
                     <td></td>
                   </tr>
                 </tfoot>

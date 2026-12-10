@@ -272,7 +272,7 @@
 }
 
 .ingredient-table tbody td:nth-child(5) {
-  font-weight: 500;
+  font-weight: var(--font-weight-label);
 }
 
 .ingredient-table td.dash {

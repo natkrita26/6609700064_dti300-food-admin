@@ -14,7 +14,7 @@ import { listIngredients, listIngredientCategories } from "../api/client.js";
  *  - ส่งรายการที่เลือกกลับไปเป็นแถวในตารางของหน้าฟอร์ม
  */
 
-import { X } from "lucide-react";
+import { X, Trash } from "lucide-react";
 
 import Button from "./Base/Button.jsx";
 import Choice from "./Base/Choice.jsx";
@@ -228,7 +228,7 @@ export default function IngredientPickerModal({open,onClose,onConfirm,addedId = 
   };
 
   if (!open) return null;
-  return (
+    return (
     <div className="modal-overlay">
       <div
         className="modal-content"
@@ -327,8 +327,12 @@ export default function IngredientPickerModal({open,onClose,onConfirm,addedId = 
               <tbody className={loading && rows.length > 0 ? "is-loading" : ""}>
                 {!hasCategory ? (
                   <tr>
-                    <td colSpan="3" className="table-message">
-                      เลือกหมวดหมู่ก่อน เพื่อดูรายการวัตถุดิบ
+                    <td colSpan="3" className="modal-empty-cell">
+                      <div className="modal-empty">
+                        <Trash size={40} strokeWidth={1.7} />
+                        <strong>เลือกหมวดหมู่ก่อน</strong>
+                        <p>เลือกหมวดหมู่ด้านบนเพื่อดูรายการวัตถุดิบ</p>
+                      </div>
                     </td>
                   </tr>
                 ) : error ? (
@@ -358,7 +362,11 @@ export default function IngredientPickerModal({open,onClose,onConfirm,addedId = 
                     const unitCost = getUnitCost(r);
 
                     return (
-                      <tr key={r.id} className={checked ? "selected-row" : ""}>
+                      <tr
+                        key={r.id}
+                        className={checked ? "selected-row" : ""}
+                        onClick={(e) => handleRowClick(r, e)}
+                      >
                         <td className="checkbox-cell">
                           <Choice
                             variant="ghost"

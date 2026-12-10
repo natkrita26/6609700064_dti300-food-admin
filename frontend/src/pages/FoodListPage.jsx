@@ -110,7 +110,7 @@ export default function FoodListPage() {
         </div>
 
         <div className="Card">
-          <Field label="ชื่ออาหาร">
+          <Field label="ค้นหาชื่ออาหาร">
             <Input
               placeholder="พิมพ์ชื่ออาหาร หรือวัตถุดิบ"
               value={search}

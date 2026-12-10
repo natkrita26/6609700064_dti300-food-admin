@@ -7,7 +7,7 @@
   justify-content: center;
   align-items: center;
 
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(27,31,30,0.5);
 }
 
 .modal-content {
@@ -52,9 +52,6 @@
   background: rgba(27, 31, 30, 0.5);
 } */
 
-/* =========================
-   Modal Dialog
-========================= */
 .modal-content {
   display: flex;
   flex-direction: column;
@@ -77,9 +74,6 @@
   color: var(--color-text);
 }
 
-/* =========================
-   Modal Header
-========================= */
 .modal-header {
   display: flex;
   align-items: flex-start;
@@ -148,9 +142,6 @@
   outline-offset: 2px;
 }
 
-/* =========================
-   Modal Body
-========================= */
 .modal-body {
   display: flex;
   flex-direction: column;
@@ -349,7 +340,7 @@
 }
 
 .modal-ingredient-table thead th {
-  height: 36px;
+  height: 45px;
   padding: 0 12px;
 
   background: var(--color-table-head);
@@ -367,6 +358,7 @@
 
 .modal-ingredient-table thead th:last-child {
   border-right: none;
+
 }
 
 .modal-ingredient-table thead .checkbox-cell {
@@ -374,8 +366,13 @@
   padding: 0;
 }
 
+.modal-ingredient-table thead .checkbox-cell:nth-child(1) {
+  width: 48px;
+}
+
 .modal-ingredient-table thead .cost-cell {
   text-align: right;
+  width: 180px;
 }
 
 
@@ -392,21 +389,32 @@
   vertical-align: middle;
   box-sizing: border-box;
 }
+.modal-ingredient-table tbody td:nth-child(3) {
+  font-size: var(--font-label) ;
+  font-weight: var(--font-weight-body);
+}
 
 .modal-ingredient-table tbody tr:last-child td {
   border-bottom: none;
 }
 
+
+
 .modal-ingredient-table tbody tr:nth-child(even) {
   background: var(--color-row-zebra);
+}
+
+/* hover ต้องอยู่ก่อน selected-row เพื่อให้แถวที่ติ๊กแล้วคงสีเดิมตอนชี้เมาส์ */
+.modal-ingredient-table tbody tr:hover {
+  background: var(--color-row-hover, #F3F8F6);
 }
 
 .modal-ingredient-table tbody tr.selected-row {
   background: var(--color-row-selected);
 }
 
-.modal-ingredient-table tbody tr:hover {
-  background: var(--color-row-selected);
+.modal-ingredient-table tbody tr {
+  cursor: pointer;
 }
 
 .modal-ingredient-table .checkbox-cell {
@@ -414,18 +422,22 @@
   padding: 0;
 }
 
-.modal-ingredient-table input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  margin: 0;
+.modal-ingredient-table .choice {
+  position: relative; 
+  justify-content: center;
 
-  accent-color: var(--color-primary);
-  cursor: pointer;
-  vertical-align: middle;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
 }
 
-.modal-ingredient-table input[type="checkbox"]:disabled {
-  cursor: not-allowed;
+.modal-ingredient-table .choice-ghost.selected,
+.modal-ingredient-table .choice-ghost.indeterminate {
+  background-color: transparent;
+}
+
+.modal-ingredient-table tbody tr:has(input:disabled) {
+  cursor: default;
 }
 
 
@@ -441,6 +453,35 @@
   white-space: nowrap;
 }
 
+
+.modal-ingredient-table .modal-empty-cell {
+  height: 225px;
+  padding: 16px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.modal-ingredient-table .modal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--color-text-muted);
+}
+
+.modal-ingredient-table .modal-empty strong {
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-h2);
+}
+
+.modal-ingredient-table .modal-empty p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  font-weight: var(--font-weight-body);
+}
 
 .modal-ingredient-table .table-message {
   height: 100px;
@@ -577,4 +618,29 @@
   .modal-ingredient-table .cost-column {
     width: 110px;
   }
+}
+
+.added-badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+
+  background: var(--color-chip-bg);
+  border-radius: var(--radius-pill);
+
+  color: var(--color-chip-text);
+  font-size: var(--font-small);
+  font-weight: var(--font-weight-label);
+}
+
+.modal-ingredient-table tbody.is-loading {
+  opacity: 0.6;
+}
+
+.modal-inline-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--color-error-text);
+  font-size: var(--font-small);
 }
