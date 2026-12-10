@@ -22,6 +22,7 @@ import TextArea from "../components/Base/TextArea";
 import Header from "../components/Layout/header";
 import Choice from "../components/Base/Choice";
 import Button from "../components/Base/Button.jsx";
+import IngredientPickerModal from "../components/IngredientPickerModal.jsx";
 
 import "../styles/Page/FoodFormPage.css";
 
@@ -29,6 +30,14 @@ export default function FoodFormPage({ mode }) {
   const [foodName, setFoodName] = useState("");
   const [desc, setDesc] = useState("");
   const [rows, setRows] = useState([]);
+  const [isIngredientModalOpen, setIngredientModalOpen] = useState(false);
+
+  const handleCloseIngredientModal = () => {
+    setIngredientModalOpen(false);
+  };
+  const handleOpenIngredientModal = () => {
+    setIngredientModalOpen(true);
+  };
 
   return (
     <>
@@ -79,7 +88,7 @@ export default function FoodFormPage({ mode }) {
               <thead>
                 <tr>
                   <th className="checkbox-column">
-                    <Choice checked={false} variant="ghost" />
+                    <Choice checked={false} readOnly variant="ghost" />
                   </th>
 
                   <th>ชื่อวัตถุดิบ</th>
@@ -97,12 +106,20 @@ export default function FoodFormPage({ mode }) {
                   <tr>
                     <td colSpan={5} className="empty-state">
                       <div className="empty-content">
-                        <Trash size={36} strokeWidth={1.7} />
+                        <Trash size={40} strokeWidth={1.7} />
                         <strong>ยังไม่มีวัตถุดิบ</strong>
                         <p>
                           เลือกวัตถุดิบจากระบบเพื่อระบุส่วนประกอบของอาหารนี้
                         </p>
-                        <Button variant="outline" icon={<Plus size={18} />}>
+                        <Button
+                          variant="outline"
+                          icon={
+                            <Plus
+                              size={18}
+                            />
+                          }
+                          onClick={handleOpenIngredientModal}
+                        >
                           เพิ่มวัตถุดิบ
                         </Button>
                       </div>
@@ -130,7 +147,10 @@ export default function FoodFormPage({ mode }) {
           </div>
 
           <div className="ingredient-actions">
-            <Button variant="outline" icon={<Plus size={18} />}>
+            <Button
+              variant="outline"
+              icon={<Plus size={18} />}
+            >
               เพิ่มวัตถุดิบ
             </Button>
 
@@ -146,6 +166,14 @@ export default function FoodFormPage({ mode }) {
           <Button variant="primary">บันทึกอาหาร</Button>
         </div>
       </main>
+      <IngredientPickerModal
+        open={isIngredientModalOpen}
+        onClose={handleCloseIngredientModal}
+        onConfirm={(selectedIngredients) => {
+          console.log(selectedIngredients);
+          setIngredientModalOpen(false);
+        }}
+      />
     </>
   );
 }

@@ -1,0 +1,580 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+  width: 760px;
+  max-width: calc(100% - 32px);
+  background: var(--color-page);
+  border-radius: 12px;
+  padding: 24px;
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: var(--font-weight-h2);
+}
+
+.modal-content p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-label);
+  font-weight: var(--font-weight-body);
+}
+
+/* =========================
+   Modal Overlay
+========================= */
+/* .modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px;
+  box-sizing: border-box;
+
+  background: rgba(27, 31, 30, 0.5);
+} */
+
+/* =========================
+   Modal Dialog
+========================= */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+
+  width: 760px;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  min-width: 0;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+
+  box-shadow: 0 8px 32px rgba(27, 31, 30, 0.16);
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  font-family: var(--font-family);
+  color: var(--color-text);
+}
+
+/* =========================
+   Modal Header
+========================= */
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding: 20px 20px 16px;
+}
+
+.modal-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.modal-heading h2 {
+  margin: 0;
+
+  color: var(--color-text);
+  font-size: var(--font-h2);
+  font-weight: var(--font-weight-h2);
+  line-height: 1.4;
+}
+
+.modal-heading p {
+  margin: 0;
+
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  font-weight: var(--font-weight-body);
+  line-height: 1.5;
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-control);
+
+  color: var(--color-text-muted);
+  font-family: var(--font-family);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: var(--color-row-zebra);
+  color: var(--color-text);
+}
+
+.modal-close:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Modal Body
+========================= */
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-height: 0;
+  padding: 0 20px 20px;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.modal-label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  color: var(--color-text);
+  font-size: var(--font-small);
+  font-weight: var(--font-weight-label);
+}
+
+.modal-label > span {
+  color: var(--color-error-text);
+}
+
+.modal-label small {
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  font-weight: var(--font-weight-body);
+}
+
+/* =========================
+   Category Chips
+========================= */
+.category-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 36px;
+  padding: 5px 12px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-pill);
+
+  color: var(--color-text);
+  font-size: var(--font-small);
+  font-weight: var(--font-weight-label);
+
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+/* ซ่อน checkbox จริง แต่ยังใช้ keyboard ได้ */
+.category-chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.category-chip .chip-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-input-border);
+  border-radius: 4px;
+
+  color: var(--color-on-primary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.category-chip.selected {
+  background: var(--color-chip-bg);
+  border-color: var(--color-primary);
+  color: var(--color-chip-text);
+}
+
+.category-chip.selected .chip-checkbox {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.category-chip:hover {
+  border-color: var(--color-primary);
+}
+
+.category-chip:focus-within {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.modal-search {
+  width: 100%;
+  height: var(--control-height);
+
+  padding: 0 12px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-small);
+
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.modal-search::placeholder {
+  color: var(--color-text-faint);
+}
+
+.modal-search:focus {
+  border-color: var(--color-primary);
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.modal-search:disabled {
+  background: var(--color-row-zebra);
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+
+.ingredient-table-wrapper {
+  width: 100%;
+  height: 264px;
+  min-height: 264px;
+  max-height: 264px;
+
+  overflow: auto;
+
+  border: 1px solid var(--color-table-border);
+  border-radius: var(--radius-control);
+
+  box-sizing: border-box;
+}
+
+.modal-ingredient-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+
+.modal-ingredient-table .checkbox-column {
+  width: 38px;
+}
+
+.modal-ingredient-table .cost-column {
+  width: 142px;
+}
+
+.modal-ingredient-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
+  background: var(--color-table-head);
+  color: var(--color-table-head-text);
+}
+
+.modal-ingredient-table thead th {
+  height: 36px;
+  padding: 0 12px;
+
+  background: var(--color-table-head);
+
+  border-bottom: 1px solid var(--color-row-sep);
+  border-right: 1px solid var(--color-row-sep);
+
+  font-size: var(--font-label);
+  font-weight: var(--font-weight-h2);
+  color: var(--color-text);
+  text-align: left;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.modal-ingredient-table thead th:last-child {
+  border-right: none;
+}
+
+.modal-ingredient-table thead .checkbox-cell {
+  text-align: center;
+  padding: 0;
+}
+
+.modal-ingredient-table thead .cost-cell {
+  text-align: right;
+}
+
+
+.modal-ingredient-table tbody td {
+  height: 38px;
+  padding: 7px 12px;
+
+  border-bottom: 1px solid var(--color-row-sep-light);
+
+  color: var(--color-text);
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-label);
+
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.modal-ingredient-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.modal-ingredient-table tbody tr:nth-child(even) {
+  background: var(--color-row-zebra);
+}
+
+.modal-ingredient-table tbody tr.selected-row {
+  background: var(--color-row-selected);
+}
+
+.modal-ingredient-table tbody tr:hover {
+  background: var(--color-row-selected);
+}
+
+.modal-ingredient-table .checkbox-cell {
+  text-align: center;
+  padding: 0;
+}
+
+.modal-ingredient-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.modal-ingredient-table input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+
+
+.modal-ingredient-table .ingredient-name {
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-ingredient-table .cost-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+
+.modal-ingredient-table .table-message {
+  height: 100px;
+
+  padding: 16px;
+
+  color: var(--color-text-muted);
+  text-align: center;
+  vertical-align: middle;
+}
+
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  min-height: 62px;
+
+  padding: 12px 20px;
+
+  border-top: 1px solid var(--color-border);
+  box-sizing: border-box;
+}
+
+.selected-count {
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  font-weight: var(--font-weight-body);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+
+.modal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: var(--control-height);
+  padding: 0 18px;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+
+  font-family: var(--font-family);
+  font-size: var(--font-label);
+  font-weight: var(--font-weight-label);
+
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+
+.modal-btn-cancel {
+  background: var(--color-surface);
+  border-color: var(--color-input-border);
+  color: var(--color-text);
+}
+
+.modal-btn-cancel:hover {
+  background: var(--color-row-zebra);
+}
+
+
+.modal-btn-confirm {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.modal-btn-confirm:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.modal-btn-confirm:disabled {
+  background: var(--color-border);
+  border-color: var(--color-border);
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+
+.modal-btn:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+
+@media (max-width: 600px) {
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-content {
+    max-height: calc(100vh - 24px);
+  }
+
+  .modal-header {
+    padding: 16px 16px 12px;
+  }
+
+  .modal-body {
+    padding: 0 16px 16px;
+  }
+
+  .modal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 12px 16px;
+  }
+
+  .modal-actions {
+    width: 100%;
+  }
+
+  .modal-btn {
+    flex: 1;
+    padding: 0 10px;
+  }
+
+  .modal-ingredient-table .cost-column {
+    width: 110px;
+  }
+}

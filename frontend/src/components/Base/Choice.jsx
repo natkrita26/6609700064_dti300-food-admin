@@ -6,6 +6,7 @@ function Choice({
   checked = false,
   indeterminate = false,
   variant = 'default',
+  readOnly,
   onChange,
   value,
 }) {
@@ -30,9 +31,11 @@ function Choice({
         ref={inputRef}
         type="checkbox"
         value={value}
+        readOnly= {readOnly}
         checked={checked}
         aria-checked={indeterminate ? 'mixed' : checked}
-        onChange={onChange}
+        onChange={readOnly ? undefined : onChange}
+        onClick={readOnly ? (e) => e.preventDefault() : undefined}
       />
 
       <span className="choice-checkbox"></span>
