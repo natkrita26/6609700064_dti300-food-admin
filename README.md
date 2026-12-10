@@ -1,34 +1,94 @@
-# DTI300 — ระบบจัดเก็บข้อมูลอาหารสำเร็จรูป
+# DTI300 — ระบบจัดเก็บข้อมูลอาหารสำเร็จรูป (Food Admin)
 
-โจทย์สอบปฏิบัติส่วน Frontend ของวิชา DTI300
-repo นี้มีสองโปรเจกต์อยู่ด้วยกัน backend เตรียมไว้ให้ครบแล้ว นักศึกษาทำเฉพาะ frontend
+ระบบจัดเก็บและบริหารจัดการข้อมูลอาหารสำเร็จรูป พัฒนาขึ้นเป็นส่วนหนึ่งของการสอบปฏิบัติรายวิชา DTI300 โดยมีวัตถุประสงค์เพื่อพัฒนา Frontend Web Application สำหรับจัดการข้อมูลอาหาร วัตถุดิบ และต้นทุนของอาหาร ผ่าน REST API ที่เตรียมไว้ให้
 
-```
+โปรเจกต์ประกอบด้วย 2 ส่วน ได้แก่ Backend สำหรับให้บริการ Mock API และ Frontend สำหรับแสดงผลและจัดการข้อมูล โดยการพัฒนาครั้งนี้ดำเนินการในส่วน Frontend เป็นหลัก
+
+## Project Structure
+
+```text
 dti300-food-admin/
-├── backend/     Mock API ด้วย Express — เตรียมไว้ให้แล้ว ไม่ต้องแก้
-└── frontend/    React + Vite — โครงเปล่า นี่คือส่วนที่ต้องทำ
+├── backend/                       # Mock API ด้วย Express (เตรียมไว้ให้)
+│
+├── frontend/                      # React + Vite Application
+│   ├── public/
+│   │
+│   ├── src/
+│   │   ├── api/
+│   │   │   └── client.js          # API Client สำหรับเรียกใช้งาน Backend
+│   │   │
+│   │   ├── components/
+│   │   │   ├── Base/              # Reusable UI Components
+│   │   │   │   ├── Breadcrumb.jsx
+│   │   │   │   ├── Button.jsx
+│   │   │   │   ├── Choice.jsx
+│   │   │   │   ├── Field.jsx
+│   │   │   │   ├── Input.jsx
+│   │   │   │   └── TextArea.jsx
+│   │   │   │
+│   │   │   ├── Layout/
+│   │   │   │   └── Header.jsx
+│   │   │   │
+│   │   │   └── IngredientPickerModal.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── FoodListPage.jsx
+│   │   │   ├── FoodFormPage.jsx
+│   │   │   └── FoodDetailPage.jsx
+│   │   │
+│   │   ├── styles/
+│   │   │   ├── Components/
+│   │   │   ├── layout/
+│   │   │   ├── Page/
+│   │   │   ├── base.css
+│   │   │   └── tokens.css
+│   │   │
+│   │   ├── utils/
+│   │   │   └── formatMoney.js
+│   │   │
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   └── package.json
+│
+└── README.md
 ```
 
-## ต้องมีอะไรก่อน
+## Installation & Setup
 
-Node 18 ขึ้นไป ตรวจด้วย `node -v`
+### Prerequisites
 
-## รันทั้งสองโปรเจกต์
+ตรวจสอบให้แน่ใจว่าได้ติดตั้งเครื่องมือต่อไปนี้แล้ว
 
-ต้องเปิด **สอง terminal** แล้วรันคู่กัน
+- Node.js เวอร์ชัน 18 ขึ้นไป
+- npm
 
-### Terminal ที่ 1 — backend
+ตรวจสอบเวอร์ชัน Node.js:
+
+```bash
+node -v
+npm -v
+```
+
+### Running the Application
+
+โปรเจกต์ต้องเปิดใช้งาน Backend และ Frontend พร้อมกัน โดยใช้ Terminal แยกกัน 2 หน้าต่าง
+
+**Terminal 1 — Backend**
 
 ```bash
 cd backend
 npm install
-npm start
+npm run dev
 ```
 
-ขึ้นที่ `http://localhost:3001/api`
-เปิดดูในเบราว์เซอร์จะเห็นรายการ endpoint ทั้งหมด
+Backend API จะทำงานที่:
 
-### Terminal ที่ 2 — frontend
+```text
+http://localhost:3001/api
+```
+
+**Terminal 2 — Frontend**
 
 ```bash
 cd frontend
@@ -36,45 +96,58 @@ npm install
 npm run dev
 ```
 
-ขึ้นที่ `http://localhost:5173`
+Frontend จะทำงานที่:
 
-เปิดหน้าเว็บแล้วถ้าเห็นรายการอาหาร 5 เมนูพร้อมราคา แปลว่าเชื่อมต่อกันเรียบร้อย
-
-> ไม่ต้องตั้งค่า CORS หรือ base url เอง `vite.config.js` ตั้ง proxy ไว้แล้ว
-> ยิง `/api/...` จากหน้าเว็บได้ตรง ๆ vite จะส่งต่อไปที่พอร์ต 3001 ให้
-
-## คำสั่งที่ใช้บ่อย
-
-| ที่ไหน | คำสั่ง | ทำอะไร |
-| --- | --- | --- |
-| backend | `npm start` | รัน API |
-| backend | `npm run dev` | รันแบบ watch แก้ไฟล์แล้วรีสตาร์ตเอง |
-| backend | `npm run slow` | หน่วงทุกคำขอ 800 ms ไว้ทดสอบ loading state |
-| frontend | `npm run dev` | รัน dev server |
-| frontend | `npm run build` | build ขึ้น production |
-| frontend | `npm run preview` | เปิดดูผล build |
-
-## โครง frontend ที่เตรียมไว้ให้
-
-```
-frontend/src/
-├── main.jsx                          ตั้ง BrowserRouter และโหลด css
-├── App.jsx                           เส้นทางทั้งหมด 4 หน้า
-├── api/client.js                     ตัวห่อ fetch ครบทั้ง 7 endpoint พร้อม ApiError
-├── pages/
-│   ├── FoodListPage.jsx              หน้า 1 — ต่อ API ไว้ให้แล้วเป็นตัวอย่าง
-│   ├── FoodFormPage.jsx              หน้า 2 — โครงเปล่า
-│   └── FoodDetailPage.jsx            หน้า 4 — โครงเปล่า
-├── components/
-│   └── IngredientPickerModal.jsx     หน้า 3 — โครงเปล่า
-└── styles/
-    ├── tokens.css                    สี ขนาด ระยะ จากดีไซน์ ครบทุกค่า
-    └── base.css                      รีเซ็ตขั้นต่ำ ฟอนต์ และวง focus
+```text
+http://localhost:5173
 ```
 
-ทุกไฟล์ที่เป็นโครงเปล่ามีคอมเมนต์หัวไฟล์บอกไว้ว่าต้องทำอะไรบ้างตามดีไซน์
+เปิด Browser แล้วเข้าใช้งานผ่าน URL ดังกล่าว
 
-**ใช้ตัวแปรใน `tokens.css` แทนการพิมพ์รหัสสีเอง** เช่น
+หากหน้าเว็บสามารถแสดงรายการอาหารและราคาได้ แสดงว่า Frontend สามารถเชื่อมต่อกับ Backend API ได้เรียบร้อยแล้ว
+
+## Application Routes
+
+ระบบใช้ React Router ในการจัดการเส้นทางระหว่างหน้าเว็บไซต์
+
+| URL | Page | Description |
+|---|---|---|
+| `/foods` | Food List | แสดงรายการอาหาร |
+| `/foods/new` | Food Form | เพิ่มรายการอาหาร |
+| `/foods/:id` | Food Detail | แสดงรายละเอียดอาหาร |
+| `/foods/:id/edit` | Food Form | แก้ไขรายการอาหาร |
+
+**หมายเหตุ:** Ingredient Picker Modal เป็น Component ที่เปิดใช้งานภายในหน้า Food Form โดยไม่ต้องกำหนด URL แยก
+
+## API Integration
+
+ระบบเชื่อมต่อกับ Backend ผ่าน REST API โดยรวมการเรียกใช้งานไว้ใน `src/api/client.js` เพื่อให้แต่ละหน้าสามารถเรียกใช้ API ได้อย่างเป็นระบบ
+
+### API Endpoints
+
+| No. | Method | Endpoint | Description |
+|---|---|---|---|
+| 1 | GET | `/api/foods` | ดึงรายการอาหาร |
+| 2 | GET | `/api/foods/:id` | ดึงรายละเอียดอาหาร |
+| 3 | POST | `/api/foods` | เพิ่มรายการอาหาร |
+| 4 | PUT | `/api/foods/:id` | แก้ไขรายการอาหาร |
+| 5 | DELETE | `/api/foods/:id` | ลบรายการอาหาร |
+| 6 | GET | `/api/ingredients` | ดึงรายการวัตถุดิบ |
+| 7 | GET | `/api/ingredient-categories` | ดึงหมวดหมู่วัตถุดิบ |
+
+รายละเอียด Request และ Response ของแต่ละ Endpoint สามารถดูเพิ่มเติมได้ที่ `backend/README.md`
+
+## Design & Styling
+
+ระบบจัดการ Stylesheet โดยแยกตามประเภทของ Component และ Page เพื่อให้ง่ายต่อการดูแลและปรับปรุง
+
+- **Design Tokens:** กำหนดสี ขนาด ระยะห่าง และ Border Radius ไว้ใน `tokens.css`
+- **Base Styles:** กำหนดรูปแบบพื้นฐานของเว็บไซต์ใน `base.css`
+- **Component Styles:** จัดการ CSS ของ Reusable Components
+- **Layout Styles:** จัดการรูปแบบ Header และ Layout
+- **Page Styles:** จัดการ CSS เฉพาะแต่ละหน้า
+
+ตัวอย่างการใช้งาน Design Tokens:
 
 ```css
 background: var(--color-surface);
@@ -82,59 +155,44 @@ border: 1px solid var(--color-border);
 border-radius: var(--radius-card);
 ```
 
-### เส้นทางของหน้าจอ
+## Utility Functions
 
-| URL | หน้า |
-| --- | --- |
-| `/foods` | รายการอาหาร |
-| `/foods/new` | ฟอร์มเพิ่มอาหาร |
-| `/foods/:id` | รายละเอียดอาหาร |
-| `/foods/:id/edit` | ฟอร์มแก้ไขอาหาร |
+ระบบแยกฟังก์ชันที่ใช้ร่วมกันไว้ใน `src/utils/` เพื่อลดการเขียนโค้ดซ้ำ
 
-Modal เลือกวัตถุดิบไม่มี URL ของตัวเอง เป็น state ที่เปิดทับบนหน้าฟอร์ม
+| File | Description |
+|---|---|
+| `formatMoney.js` | จัดรูปแบบตัวเลขทางการเงินให้แสดงผลตามรูปแบบที่กำหนด |
 
-### เรียก API อย่างไร
+## Available Scripts
 
-```jsx
-import { listFoods, createFood, ApiError } from '../api/client.js';
+| Location | Command | Description |
+|---|---|---|
+| Backend | `npm start` | เริ่มต้น Mock API Server |
+| Backend | `npm run dev` | เริ่มต้น Server แบบ Watch |
+| Backend | `npm run slow` | จำลอง API Response Delay 800 ms |
+| Frontend | `npm run dev` | เริ่มต้น Vite Development Server |
+| Frontend | `npm run build` | Build สำหรับ Production |
+| Frontend | `npm run preview` | Preview ผลลัพธ์จาก Production Build |
 
-const res = await listFoods({ q: 'กุ้ง', page: 1, pageSize: 10 });
-console.log(res.data, res.meta);
+## Troubleshooting
 
-try {
-  await createFood({ name: 'ผัดกะเพรา', ingredients: [...] });
-} catch (err) {
-  if (err instanceof ApiError && err.status === 422) {
-    // err.fields = { name: '...', 'ingredients[0].quantity': '...' }
-    setErrors(err.fields);
-  }
-}
-```
+| Problem | Solution |
+|---|---|
+| หน้าเว็บไม่สามารถโหลดข้อมูลได้ | ตรวจสอบว่า Backend Server ทำงานอยู่ที่ Port 3001 |
+| Port 3001 ถูกใช้งานอยู่ (`EADDRINUSE`) | ตรวจสอบและปิด Process ที่ใช้งาน Port ดังกล่าว |
+| ข้อมูลไม่เปลี่ยนแปลงหลังแก้ไข Database | Restart Backend Server หรือใช้คำสั่ง `npm run dev` |
+| ข้อมูลเปลี่ยนแปลงหลังทดสอบลบ | ใช้ Reset API เพื่อคืนค่าข้อมูลเริ่มต้น |
+| ฟอนต์ภาษาไทยไม่แสดงผล | ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต เนื่องจากโหลด Noto Sans Thai จาก Google Fonts |
 
-## API
+## Project Information
 
-7 เส้น รายละเอียดทั้งหมดอยู่ใน [`backend/README.md`](./backend/README.md)
+| Item | Detail |
+|---|---|
+| Course | DTI300 |
+| Project | Food Admin |
+| Application Type | Frontend Web Application |
+| Frontend Framework | React.js |
+| Build Tool | Vite |
+| Backend | Express Mock API |
 
-| # | Method | Path | ใช้ที่หน้า |
-| --- | --- | --- | --- |
-| 1 | GET | `/api/foods` | รายการอาหาร |
-| 2 | GET | `/api/foods/:id` | รายละเอียด และฟอร์มตอนแก้ไข |
-| 3 | POST | `/api/foods` | ฟอร์มตอนเพิ่ม |
-| 4 | PUT | `/api/foods/:id` | ฟอร์มตอนแก้ไข |
-| 5 | DELETE | `/api/foods/:id` | รายละเอียด |
-| 6 | GET | `/api/ingredients` | Modal เลือกวัตถุดิบ |
-| 7 | GET | `/api/ingredient-categories` | Modal เลือกวัตถุดิบ |
-
-ข้อมูลเก็บในหน่วยความจำ ปิดเซิร์ฟเวอร์แล้วหาย
-คืนค่าตั้งต้นระหว่างทางได้ด้วย `curl -X POST http://localhost:3001/api/_reset`
-
-## ติดปัญหาบ่อย
-
-| อาการ | สาเหตุและทางแก้ |
-| --- | --- |
-| หน้าเว็บขึ้นว่าโหลดไม่ได้ | ยังไม่ได้รัน backend เปิด terminal ที่ 1 ให้เรียบร้อยก่อน |
-| `EADDRINUSE` พอร์ตชน | มีโปรเซสเดิมค้างอยู่ ปิดด้วย `npx kill-port 3001` หรือเปลี่ยนพอร์ตด้วย `PORT=3002 npm start` |
-| แก้ `data/db.json` แล้วไม่เปลี่ยน | ต้องรีสตาร์ต backend หรือใช้ `npm run dev` |
-| ข้อมูลเพี้ยนหลังทดสอบลบ | ยิง `POST /api/_reset` คืนค่าตั้งต้น |
-| ฟอนต์ไทยไม่ขึ้น | `base.css` โหลด Noto Sans Thai จาก Google Fonts ต้องต่อเน็ตอยู่ |
-
+**Development Scope:** Frontend Application
